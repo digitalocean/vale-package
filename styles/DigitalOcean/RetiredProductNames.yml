@@ -7,7 +7,7 @@
 # products, and the deprecated "Gradient AI" SDKs keep their published names.
 extends: existence
 message: "'%s' is a retired product name. Use Inference for models, Knowledge Bases for retrieval, or Managed Agents for agent hosting."
-link: https://docs.digitalocean.com/style/digitalocean/products/
+link: https://docs.digitalocean.com/style/digitalocean/products/#retired-ai-product-names
 level: warning
 ignorecase: true
 tokens:
