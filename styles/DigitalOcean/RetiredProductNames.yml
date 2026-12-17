@@ -1,15 +1,20 @@
-# The AI products were renamed in April 2026. A substitution rule cannot fix
-# these names because the replacement depends on what the sentence describes,
-# so this rule reports them without offering a fix. Release notes that record
-# the old names are excluded in the consumer's .vale.ini, not here.
+# GenAI Platform was renamed Gradient AI Platform in July 2025, and Gradient AI
+# Platform was renamed DigitalOcean AI Platform in April 2026. A substitution
+# rule cannot fix these names because the right replacement depends on what the
+# sentence describes, so this rule reports them without offering a fix. Release
+# notes that record the old names are excluded in the consumer's .vale.ini, not
+# here.
 #
 # Only the platform names are matched. "Gradient" alone still names Paperspace
 # products, and the deprecated "Gradient AI" SDKs keep their published names.
+# The optional trademark sign (U+2122) catches the spelling most product pages
+# used before the rename. Do not set nonword: true to reach other forms; it drops
+# the word boundaries, so "xGradient AI Platform" would match.
 extends: existence
 message: "'%s' is a retired product name. Use Inference for models, Knowledge Bases for retrieval, or Managed Agents for agent hosting."
 link: https://docs.digitalocean.com/style/digitalocean/products/#retired-ai-product-names
 level: warning
 ignorecase: true
 tokens:
-  - 'Gradient AI Platform'
-  - 'GenAI Platform'
+  - 'Gradient(?:\x{2122})? AI Platforms?'
+  - 'GenAI Platforms?'
